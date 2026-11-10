@@ -127,3 +127,16 @@ npm install
 npm test        # 10 браузерных тестов
 npm run demo    # демо на http://localhost:5173/demo/
 ```
+
+## Аудит языков статей
+
+`tools/audit-lang.mjs` проходит по `sitemap.xml` и находит статьи, у которых по украинскому адресу
+лежит русский текст и нет русской пары (`hreflang="ru"`):
+
+```bash
+node tools/audit-lang.mjs > audit.tsv                 # весь сайт
+node tools/audit-lang.mjs --section=bank > bank.tsv   # одна рубрика
+```
+
+Итоги по рубрикам печатаются в stderr. `verdict=mixed` — текста слишком мало для уверенного вывода
+(короткие карточки брендов и сервисов), такие страницы проверяйте вручную.
