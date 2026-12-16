@@ -3,7 +3,8 @@
  * Plugin Name: Euroderm H1 + UK menu
  * Description: (1) Добавляет H1 на страницы, где его нет (Ціни, Акції, Блог, Новини и т.п.),
  *              превращая уже существующий заголовок страницы в <h1> с теми же классами.
- *              (2) Переводит оставшиеся русские пункты меню на /uk/.
+ *              (2) Переводит оставшиеся русские пункты меню на /uk/ и несколько жёстко прошитых
+ *              в теме фраз («Поделиться статьёй», «Предыдущая статья», «Данные успешно отправлены»).
  *              Кладётся в wp-content/mu-plugins/.
  */
 
@@ -16,7 +17,21 @@ if ( ! defined( 'ABSPATH' ) ) {
  *    <h2 class="mb-4 pb-xl-3">). Если на странице нет ни одного <h1>, заменяем первый такой
  *    элемент на <h1> с теми же классами/стилями (у h1 и .title_1 в теме одинаковые стили).
  */
+function euroderm_ui_strings_uk( $html ) {
+	$path = isset( $_SERVER['REQUEST_URI'] ) ? wp_parse_url( wp_unslash( $_SERVER['REQUEST_URI'] ), PHP_URL_PATH ) : '';
+	if ( ! is_string( $path ) || 0 !== strpos( $path, '/uk' ) ) {
+		return $html;
+	}
+	return strtr( $html, array(
+		'Данные успешно отправлены' => 'Дані успішно відправлені',
+		'Поделиться статьёй'        => 'Поділитися статтею',
+		'Предыдущая статья'         => 'Попередня стаття',
+		'Следующая статья'          => 'Наступна стаття',
+	) );
+}
+
 function euroderm_h1_fix_html( $html ) {
+	$html = euroderm_ui_strings_uk( $html );
 	if ( false !== stripos( $html, '<h1' ) || false === stripos( $html, '</html>' ) ) {
 		return $html;
 	}
