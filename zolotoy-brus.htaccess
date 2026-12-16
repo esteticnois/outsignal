@@ -39,7 +39,7 @@ RewriteRule ^(.*)$ https://zolotoy-brus.kh.ua/$1 [R=301,L]
 
 # 4. /index.php в корне -> /   (смотрим исходный запрос клиента, внутренний rewrite MODX не затрагивается)
 RewriteCond %{THE_REQUEST} \s/index\.php[\s?] [NC]
-RewriteRule ^index\.php$ https://zolotoy-brus.kh.ua/ [R=301,L,QSD]
+RewriteRule ^index\.php$ https://zolotoy-brus.kh.ua/? [R=301,L]
 
 
 # ============================================================
