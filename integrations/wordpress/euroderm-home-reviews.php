@@ -85,7 +85,7 @@ function euroderm_reviews_block( $is_uk, $url, $reviews ) {
 	$h     = $is_uk ? 'Відгуки пацієнтів' : 'Отзывы пациентов';
 	$sub   = $is_uk ? 'Відгуки з Google' : 'Отзывы из Google';
 	$btn   = $is_uk ? 'Залишити відгук' : 'Оставить отзыв';
-	$out   = '<section class="testimonials_wr euroderm-reviews py-3"><div class="container">';
+	$out   = '<style>.euroderm-reviews{overflow:hidden}.euroderm-reviews__grid{display:grid!important;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))!important}.euroderm-reviews figure{min-width:0;margin:0}.euroderm-reviews blockquote{margin:10px 0 12px!important;padding:0!important;border:0!important;font-family:inherit!important;font-style:normal!important;font-size:15px!important;line-height:1.55!important;color:#333!important;overflow-wrap:anywhere;word-break:normal;hyphens:auto;max-width:none!important}.euroderm-reviews blockquote:before,.euroderm-reviews blockquote:after{content:none!important}.euroderm-reviews__btn{text-align:center;margin:24px 0 0}.euroderm-reviews__btn a{display:inline-block;padding:14px 32px;border:2px solid #9ccc1a;border-radius:40px;color:#333;font-family:inherit!important;font-size:16px!important;line-height:1.2;text-decoration:none;background:#fff}.euroderm-reviews__btn a:hover{background:#9ccc1a;color:#fff}</style><section class="testimonials_wr euroderm-reviews py-3"><div class="container">';
 	$out  .= '<div class="title_2">' . esc_html( $h ) . '</div>';
 	$out  .= '<p style="margin:0 0 20px;color:#666">' . esc_html( $sub ) . '</p>';
 	$out  .= '<div class="euroderm-reviews__grid" style="display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">';
@@ -105,7 +105,7 @@ function euroderm_reviews_block( $is_uk, $url, $reviews ) {
 			. '</figcaption></figure>';
 	}
 	$out .= '</div>';
-	$out .= '<p style="text-align:center;margin:24px 0 0"><a class="btn-primary btn-lg" href="' . esc_url( $url )
+	$out .= '<p class="euroderm-reviews__btn"><a href="' . esc_url( $url )
 		. '" target="_blank" rel="noopener">' . esc_html( $btn ) . '</a></p>';
 	$out .= '</div></section>';
 	return $out;

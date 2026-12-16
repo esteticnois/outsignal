@@ -71,3 +71,8 @@ add_action( 'template_redirect', function () {
 	}
 	ob_start( 'euroderm_lazy_images' );
 }, 1 );
+
+// Атрибуты width/height не должны сжимать картинки: высота подстраивается под ширину (специфичность 0, правила темы главнее).
+add_action( 'wp_head', function () {
+	echo '<style id="euroderm-img-fix">:where(img[width][height]){height:auto}</style>' . "\n";
+}, 99 );
