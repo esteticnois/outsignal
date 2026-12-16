@@ -15,8 +15,16 @@ if ( ! defined( 'ABSPATH' ) ) {
  *    без query-параметров. Старый Yoast 13.3 вместе с WP Multilang подставляет сюда
  *    адрес случайной записи или «авточерновки».
  */
+// Фильтр темы (priority 10) не должен обнулять canonical — наш priority 99 идёт после него.
 add_filter( 'wpseo_canonical', function ( $canonical ) {
-	if ( is_admin() || ! ( is_category() || is_tag() || is_tax() || is_home() || is_post_type_archive() ) ) {
+	if ( is_admin() || is_404() || is_search() ) {
+		return $canonical;
+	}
+	// Для обычных страниц оставляем значение Yoast, но если оно пустое
+	// (фильтр темы yoast_seo_canonical_change_woocom_shop возвращает null
+	// без WooCommerce) — подставляем собственный адрес страницы.
+	$is_archive = is_category() || is_tag() || is_tax() || is_home() || is_post_type_archive();
+	if ( ! $is_archive && ! empty( $canonical ) ) {
 		return $canonical;
 	}
 	$home = wp_parse_url( home_url() );
